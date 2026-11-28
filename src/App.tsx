@@ -24,7 +24,7 @@ import { Downloads } from "./components/Downloads";
 import { Converter } from "./components/Converter";
 import { SettingsPage } from "./components/SettingsPage";
 import { YtdlpToast } from "./components/YtdlpToast";
-import { Meter } from "./components/Meter";
+import { AppUpdateToast } from "./components/AppUpdateToast";
 import { IconAlert, IconCheck, IconLogo } from "./components/Icons";
 
 type ToastKind = "info" | "error" | "success";
@@ -332,18 +332,6 @@ export default function App() {
           <TopNav page={page} onNavigate={setPage} activeCount={activeCount} />
         </header>
         <main className="content">
-          {appUpdate &&
-            (appUpdate.phase === "downloading" || appUpdate.phase === "installing") && (
-              <div className="update-bar">
-                <span className="update-bar-text">
-                  {appUpdate.phase === "downloading"
-                    ? t("update.downloading")
-                    : t("update.installing")}
-                  {appUpdate.version ? ` · v${appUpdate.version}` : ""}
-                </span>
-                <Meter value={appUpdate.percent ?? 0} />
-              </div>
-            )}
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={page}
@@ -389,6 +377,7 @@ export default function App() {
 
         <div className="toasts">
           <YtdlpToast ytdlp={ytdlp} onRetry={handleRetryYtdlp} />
+          <AppUpdateToast appUpdate={appUpdate} />
           <AnimatePresence initial={false}>
             {toasts.map((toast) => (
               <motion.div

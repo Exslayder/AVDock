@@ -24,7 +24,6 @@
   --green: #34c759;
   --red: #ff3b30;
 
-  --update-bg: #f2f7fe;
   --toast-bg: rgba(255, 255, 255, 0.96);
   --warn-ink: #9a6400;
   --scroll-thumb: rgba(0, 0, 0, 0.16);
@@ -63,7 +62,6 @@ html[data-theme="dark"] {
   --green: #30d158;
   --red: #ff453a;
 
-  --update-bg: rgba(139, 92, 246, 0.12);
   --toast-bg: rgba(24, 24, 28, 0.97);
   --warn-ink: #e9be78;
   --scroll-thumb: rgba(255, 255, 255, 0.2);
@@ -1435,28 +1433,6 @@ button {
   color: var(--text-3);
 }
 
-/* ── Update bar ──────────────────────────────────────────── */
-
-.update-bar {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 12px 36px 14px;
-  background: var(--update-bg);
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-}
-
-.update-bar-text {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--accent);
-}
-
 /* ── Toasts ──────────────────────────────────────────────── */
 
 .toasts {
@@ -1641,6 +1617,14 @@ button {
   text-overflow: ellipsis;
 }
 
+.yt-island.is-update .yt-ring-fg {
+  stroke: var(--accent);
+}
+
+.yt-island.is-update .yt-pct {
+  color: var(--accent);
+}
+
 .yt-pct {
   flex: none;
   min-width: 42px;
@@ -1742,9 +1726,5 @@ button {
   }
   .queue-url {
     display: none;
-  }
-  .update-bar {
-    padding-left: 24px;
-    padding-right: 24px;
   }
 }

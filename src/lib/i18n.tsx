@@ -138,7 +138,8 @@ const ru = {
   "set.dataNote":
     "Настройки, движок загрузок и временные файлы лежат в папке data рядом с программой. Если она недоступна для записи, используется профиль Windows.",
 
-  "update.downloading": "Скачиваем обновление AVDock",
+  "update.title": "Обновление AVDock",
+  "update.downloading": "Скачиваем обновление…",
   "update.installing": "Устанавливаем обновление…",
   "update.error": "Не удалось обновить AVDock",
 } as const;
@@ -281,7 +282,8 @@ const en: Record<TKey, string> = {
   "set.dataNote":
     "Settings, the download engine and temporary files live in the data folder next to the app. If it is not writable, the Windows profile is used instead.",
 
-  "update.downloading": "Downloading AVDock update",
+  "update.title": "AVDock update",
+  "update.downloading": "Downloading update…",
   "update.installing": "Installing update…",
   "update.error": "Failed to update AVDock",
 };
