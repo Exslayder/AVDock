@@ -58,6 +58,11 @@ pub async fn check_all(app: &AppHandle) -> UpdateReport {
 }
 
 pub async fn install_app_update(app: &AppHandle) -> Result<(), String> {
+    // The updater runs the NSIS installer, which cannot replace a portable
+    // executable in place. Portable builds download the archive manually.
+    if crate::paths::is_portable() {
+        return Err("portable".into());
+    }
     install_inner(app, false).await
 }
 
@@ -204,8 +209,9 @@ pub fn spawn_startup(app: AppHandle) {
         }
 
         // A debug build is not signed with the release key, so skip the check
-        // during development to keep the logs clean.
-        if auto_update && !cfg!(debug_assertions) {
+        // during development to keep the logs clean. Portable builds are
+        // updated manually: the NSIS installer would not replace their exe.
+        if auto_update && !cfg!(debug_assertions) && !crate::paths::is_portable() {
             let _ = install_inner(&app, true).await;
         }
     });

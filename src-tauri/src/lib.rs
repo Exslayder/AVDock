@@ -19,6 +19,7 @@ use state::{AppState, ItemStatus, MediaKind, QueueItem, Settings};
 struct AppInfo {
     version: String,
     identifier: String,
+    portable: bool,
 }
 
 #[tauri::command]
@@ -198,6 +199,7 @@ fn app_info(app: AppHandle) -> AppInfo {
     AppInfo {
         version: app.package_info().version.to_string(),
         identifier: app.config().identifier.clone(),
+        portable: paths::is_portable(),
     }
 }
 

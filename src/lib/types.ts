@@ -75,6 +75,7 @@ export interface ConversionRecord {
 export interface AppInfo {
   version: string;
   identifier: string;
+  portable: boolean;
 }
 
 export interface UpdateReport {

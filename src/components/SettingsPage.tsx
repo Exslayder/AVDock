@@ -18,6 +18,8 @@ import { RubberSegmented } from "./RubberSegmented";
 
 type Notify = (message: string, kind?: "info" | "error" | "success") => void;
 
+const RELEASES_URL = "https://github.com/Exslayder/AVDock/releases/latest";
+
 interface SettingsPageProps {
   settings: Settings;
   binaries: BinariesInfo | null;
@@ -48,6 +50,7 @@ export function SettingsPage({
   const ytdlpOutdated = Boolean(latestYtdlp && latestYtdlp !== localYtdlp);
   const appVersion = report?.appCurrent ?? appInfo?.version ?? "0.2.0";
   const appOutdated = Boolean(report?.appLatest);
+  const portable = appInfo?.portable ?? false;
 
   async function pickFolder(kind: "audioPath" | "videoPath") {
     const selected = await openDialog({
@@ -214,16 +217,25 @@ export function SettingsPage({
                   : t("set.notChecked")}
             </span>
           </div>
-          {appOutdated && (
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={() => void updateApp()}
-              disabled={updatingApp}
-            >
-              {t("set.installApp")}
-            </button>
-          )}
+          {appOutdated &&
+            (portable ? (
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => void openUrl(RELEASES_URL)}
+              >
+                {t("set.downloadUpdate")}
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => void updateApp()}
+                disabled={updatingApp}
+              >
+                {t("set.installApp")}
+              </button>
+            ))}
         </div>
 
         <div className="tool-row">
@@ -248,6 +260,8 @@ export function SettingsPage({
             <span className="switch-knob" />
           </button>
         </div>
+
+        {portable && <p className="muted small">{t("set.portableUpdateHint")}</p>}
       </section>
 
       <section className="card settings-card">

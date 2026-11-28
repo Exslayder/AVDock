@@ -80,6 +80,16 @@ pub fn ensure_tmp(app: &AppHandle) -> Result<PathBuf, String> {
     Ok(dir)
 }
 
+/// Portable archives ship a `portable.txt` marker next to the executable;
+/// the NSIS build does not. The updater can only replace an installed copy,
+/// so portable builds update manually from the releases page.
+pub fn is_portable() -> bool {
+    std::env::current_exe()
+        .ok()
+        .and_then(|exe| exe.parent().map(|dir| dir.join("portable.txt").is_file()))
+        .unwrap_or(false)
+}
+
 /// Removes fragments an interrupted download left in `data/tmp`. Safe at
 /// startup: the app is single-instance and nothing is downloading yet.
 pub fn clean_tmp(app: &AppHandle) {

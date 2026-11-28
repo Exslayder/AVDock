@@ -127,6 +127,9 @@ const ru = {
     "Проверяет движок загрузок и AVDock при запуске, ставит обновления и перезапускает.",
   "set.appLatest": "Доступна версия {version}",
   "set.installApp": "Обновить и перезапустить",
+  "set.downloadUpdate": "Скачать обновление",
+  "set.portableUpdateHint":
+    "Портативная сборка обновляется вручную — скачайте новый архив с GitHub.",
   "set.allActual": "Всё актуально",
   "set.notChecked": "не проверялось",
   "set.newVersion": "Доступна версия {version}",
@@ -267,6 +270,9 @@ const en: Record<TKey, string> = {
     "Checks the download engine and AVDock on startup, installs updates and restarts.",
   "set.appLatest": "Version {version} is available",
   "set.installApp": "Update and restart",
+  "set.downloadUpdate": "Download update",
+  "set.portableUpdateHint":
+    "Portable builds update manually — download the new archive from GitHub.",
   "set.allActual": "Everything is up to date",
   "set.notChecked": "not checked",
   "set.newVersion": "Version {version} is available",

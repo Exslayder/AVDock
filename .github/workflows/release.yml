@@ -79,6 +79,9 @@ jobs:
           New-Item -ItemType Directory -Path "dist-portable/resources" -Force | Out-Null
           Copy-Item "src-tauri/target/release/avdock.exe" "dist-portable/AVDock.exe" -Force
           Copy-Item "src-tauri/resources/ffmpeg.exe" "dist-portable/resources/ffmpeg.exe" -Force
+          # Marks this archive as portable: the app must not run the NSIS updater on it.
+          "AVDock portable build. Updates are downloaded manually from GitHub Releases." |
+            Set-Content -Path "dist-portable/portable.txt" -Encoding utf8
           $portable = "AVDock_${version}_portable.zip"
           Compress-Archive -Path "dist-portable/*" -DestinationPath $portable -Force
 
